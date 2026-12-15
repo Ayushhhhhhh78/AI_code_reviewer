@@ -1,0 +1,224 @@
+:root {
+    color-scheme: dark;
+    --bg: #171b22;
+    --surface: #1f242d;
+    --raised: #282f3a;
+    --editor: #1a1e26;
+    --line: #343c49;
+    --text: #d8dee6;
+    --muted: #929dab;
+    --accent: #6fbf9f;
+    --accent-dark: #86cfb1;
+    --success: #93d3a8;
+    --mono: "JetBrains Mono", Consolas, monospace;
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: "Figtree", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Top app bar */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  
+  h1 { display: flex; align-items: center; gap: 10px; font-size: 1rem; font-weight: 700; }
+  h1::before {
+    content: "</>";
+    font: 500 0.8rem var(--mono);
+    color: var(--bg);
+    background: var(--accent);
+    border-radius: 6px;
+    padding: 4px 6px;
+  }
+  h2 { font-size: 0.9rem; font-weight: 600; }
+  h3 { font-size: 0.9rem; font-weight: 600; }
+  
+  .sample-buttons, .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .sample-buttons { font-size: 0.82rem; color: var(--muted); }
+  
+  /* Split panes */
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+  
+  .panel {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .output-panel { overflow-y: auto; }
+  
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    gap: 8px;
+    min-height: 50px;
+    padding: 8px 12px;
+    background: var(--raised);
+    border-bottom: 1px solid var(--line);
+  }
+  .output-panel .panel-head { position: sticky; top: 0; z-index: 1; }
+  
+  /* Controls */
+  select, button, .file-upload {
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 6px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    cursor: pointer;
+  }
+  select, .btn-secondary { background: var(--surface); color: var(--text); }
+  .btn-secondary:hover, select:hover { border-color: var(--accent); }
+  
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #10231c;
+    font-weight: 700;
+    padding: 8px 20px;
+  }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  
+  select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  
+  /* Editor */
+  textarea {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    resize: none;
+    border: 0;
+    outline: 0;
+    background: var(--editor);
+    color: var(--text);
+    padding: 16px;
+    font: 0.85rem/1.7 var(--mono);
+  }
+  textarea:focus { box-shadow: inset 0 0 0 1px var(--accent); }
+  textarea::placeholder { color: var(--muted); }
+  
+  .footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-top: 1px solid var(--line);
+    font: 0.78rem var(--mono);
+    color: var(--muted);
+  }
+  .footer-bar button { font-family: "Figtree", system-ui, sans-serif; }
+  
+  /* Results */
+  .empty-state { margin: auto; max-width: 320px; padding: 32px 16px; text-align: center; color: var(--muted); }
+  .hidden { display: none !important; }
+  #results { padding: 16px; }
+  
+  .error-banner {
+    margin: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #3a2629;
+    border: 1px solid #8d4a4d;
+    color: #f0b9b5;
+  }
+  
+  .summary-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    margin-bottom: 20px;
+    background: var(--editor);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .score-badge {
+    font: 500 1.4rem var(--mono);
+    color: var(--accent);
+    white-space: nowrap;
+    border-right: 1px solid var(--line);
+    padding-right: 16px;
+  }
+  
+  .issues-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 22px; }
+  
+  .issue-card {
+    --severity: #74a9d0;
+    background: var(--editor);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--severity);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+  .issue-card.High { --severity: #e07a73; }
+  .issue-card.Medium { --severity: #dcae62; }
+  
+  .issue-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .tag { font: 0.72rem var(--mono); padding: 2px 8px; border-radius: 4px; background: var(--raised); color: var(--muted); }
+  .tag:first-child { background: var(--severity); color: var(--bg); }
+  .issue-fix { margin-top: 8px; color: var(--success); }
+  
+  .refactor-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+  
+  /* Code output (overrides the light highlight theme) */
+  pre { background: var(--editor); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+  pre code, pre code.hljs { font: 0.82rem/1.7 var(--mono); background: transparent; color: var(--text); }
+  pre code.hljs { padding: 14px; }
+  pre .hljs-keyword, pre .hljs-literal, pre .hljs-type { color: #c9a0e8; }
+  pre .hljs-string, pre .hljs-regexp, pre .hljs-attr { color: #a8d49a; }
+  pre .hljs-number, pre .hljs-built_in { color: #e8b887; }
+  pre .hljs-title, pre .hljs-section, pre .hljs-name { color: #82bdf0; }
+  pre .hljs-comment { color: #7f8a99; font-style: italic; }
+  pre .hljs-variable, pre .hljs-params, pre .hljs-property, pre .hljs-subst { color: var(--text); }
+  
+  .spinner {
+    width: 30px;
+    height: 30px;
+    margin: 0 auto 12px;
+    border: 3px solid var(--line);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  
+  @media (max-width: 900px) {
+    body { height: auto; min-height: 100vh; }
+    .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+    textarea { min-height: 340px; }
+  }

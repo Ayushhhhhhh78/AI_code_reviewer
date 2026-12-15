@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Code Reviewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>AI Code Reviewer</h1>
+    <div class="sample-buttons">
+      <span>Try a sample</span>
+      <button type="button" class="btn-secondary" data-sample="bug">Off-by-one bug (JS)</button>
+      <button type="button" class="btn-secondary" data-sample="security">SQL injection (Node)</button>
+      <button type="button" class="btn-secondary" data-sample="clean">Clean code (Python)</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Your code</h2>
+        <div class="controls">
+          <select id="language" aria-label="Language">
+            <% languages.forEach(lang => { %>
+              <option value="<%= lang %>"><%= lang %></option>
+            <% }) %>
+          </select>
+
+          <select id="focus" aria-label="Review focus">
+            <% focusModes.forEach(mode => { %>
+              <option value="<%= mode %>">Focus: <%= mode %></option>
+            <% }) %>
+          </select>
+
+          <label class="file-upload btn-secondary">
+            Upload file
+            <input type="file" id="fileInput" accept=".js,.ts,.py,.cpp,.c,.java,.html,.css,.sql,.txt" hidden />
+          </label>
+        </div>
+      </div>
+
+      <textarea
+        id="codeInput"
+        aria-label="Code to review"
+        placeholder="Paste your code here or upload a file (Ctrl + Enter to review)"
+        spellcheck="false"
+      ></textarea>
+
+      <div class="footer-bar">
+        <span id="charCount">0 / 12,000 chars</span>
+        <button id="reviewBtn" class="btn-primary">Review code</button>
+      </div>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="panel-head"><h2>Review</h2></div>
+
+      <div id="placeholder" class="empty-state">
+        Add your code and select <strong>Review code</strong> to get feedback and a refactored version.
+      </div>
+
+      <div id="loader" class="empty-state hidden">
+        <div class="spinner"></div>
+        <p>Analyzing code...</p>
+      </div>
+
+      <div id="errorBox" class="error-banner hidden" role="alert"></div>
+
+      <div id="results" class="hidden">
+        <div class="summary-card">
+          <div class="score-badge" id="scoreBadge"></div>
+          <p id="summaryText"></p>
+        </div>
+
+        <h3>Issues found (<span id="issueCount">0</span>)</h3>
+        <div id="issuesList" class="issues-list"></div>
+
+        <div class="refactor-header">
+          <h3>Suggested refactored code</h3>
+          <button id="copyBtn" class="btn-secondary">Copy Code</button>
+        </div>
+        <pre><code id="refactoredCode"></code></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

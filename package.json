@@ -1,0 +1,23 @@
+{
+    "name": "ai-code-reviewer",
+    "version": "1.0.0",
+    "description": "",
+    "license": "ISC",
+    "author": "",
+    "type": "module",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "@google/genai": "^1.0.0",
+        "dotenv": "^16.4.5",
+        "ejs": "^3.1.10",
+        "express": "^4.21.0",
+        "zod": "^4.0.0"
+    },
+    "allowScripts": {
+        "@google/genai@1.52.0": true,
+        "protobufjs@7.6.6": true
+    }
+}
